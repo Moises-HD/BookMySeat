@@ -1,0 +1,25 @@
+[project]
+name = "bookmyseat-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]",
+    "sqlmodel>=0.0.22",
+    "psycopg[binary]",
+    "alembic>=1.13",
+    "python-jose[cryptography]",
+    "passlib[argon2,bcrypt]",
+    "pyotp>=2.9",
+    "pydantic-settings",
+    "boto3>=1.34",
+    "qrcode[pil]",
+    "itsdangerous", # opcional
+    "httpx>=0.27",
+    "slowapi>=0.1.9",
+    "celery>=5.4",
+    "redis>=5.0",
+    "email-validator",
+]
+[tool.ruff]
+line-length = 100

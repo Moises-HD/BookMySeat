@@ -1,0 +1,12 @@
+services:
+  backend:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.api.rule=Host(`api.localhost`)"
+      - "traefik.http.routers.api.entrypoints=web"
+      - "traefik.http.services.api.loadbalancer.server.port=8000"
+      - "traefik.docker.network=deploy_default"  # fuerza la red que comparte con Traefik
+
+  frontend:
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://backend:8000

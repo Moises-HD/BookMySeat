@@ -1,0 +1,42 @@
+# --- global
+.DS_Store
+*.swp
+*.log
+.vscode/
+.idea/
+
+# --- python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+.mypy_cache/
+.pytest_cache/
+.coverage
+dist/
+build/
+
+# --- node/nuxt
+node_modules/
+frontend/.nuxt/
+frontend/.output/
+frontend/.cache/
+frontend/.env
+frontend/.env.*
+
+# --- docker
+*.pid
+docker/*.env
+deploy/*.env
+deploy/.env
+deploy/.env.*
+
+# --- alembic/SQL
+# (sí conviene versionar migrations/versions; NO borres esa carpeta)
+# Ignora bases locales sqlite si existieran
+*.db
+
+# --- misc
+**/*.local.*

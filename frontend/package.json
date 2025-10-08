@@ -1,0 +1,15 @@
+{
+  "name": "bookmyseat-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev -p 3000",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^3.19.0",
+    "pinia": "^2.1.7",
+    "@pinia/nuxt": "^0.5.1",
+    "axios": "^1.7.2"
+  }
+}
