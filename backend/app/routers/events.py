@@ -2,17 +2,24 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 from app.db import get_session
-from app.models import Event, EventCreate, EventRead, EventUpdate
+from app.models import Event, EventCreate, EventRead, EventUpdate, EventBase
+from app.routers.auth import get_current_user, User
 
 router = APIRouter()
 
-@router.get("/events", response_model=List[EventRead])
+@router.get("/events", response_model=list[EventRead])
 def list_events(session: Session = Depends(get_session)):
-    return session.exec(select(Event).order_by(Event.id)).all()
+    return session.exec(select(Event)).all()
 
 @router.post("/events", response_model=EventRead, status_code=201)
-def create_event(payload: EventCreate, session: Session = Depends(get_session)):
-    ev = Event.model_validate(payload)
+def create_event(
+    payload: EventBase,
+    session: Session = Depends(get_session),
+    current: User = Depends(get_current_user),
+):
+    if not current.is_admin:
+        raise HTTPException(status_code=403, detail="Admins only")
+    ev = Event(**payload.model_dump())
     session.add(ev)
     session.commit()
     session.refresh(ev)

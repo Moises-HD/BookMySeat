@@ -1,0 +1,17 @@
+services:
+  backend:
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "deploy_default"
+      traefik.http.routers.api.rule: "Host(`api.localhost`)"
+      traefik.http.routers.api.entrypoints: "web"
+      traefik.http.routers.api.service: "api"
+      traefik.http.services.api.loadbalancer.server.port: "8000"
+      traefik.http.services.api.loadbalancer.server.scheme: "http"
+    networks:
+      - default
+
+networks:
+  default:
+    external: true
+    name: deploy_default

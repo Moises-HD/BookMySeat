@@ -1,3 +1,4 @@
+# ~/Proyecto/BookMySeat/backend/pyproject.toml
 [project]
 name = "bookmyseat-backend"
 version = "0.0.1"
@@ -6,9 +7,14 @@ dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.27",
   "sqlmodel>=0.0.22",
-  "psycopg[binary]>=3.2",
   "alembic>=1.13",
-  "python-dotenv>=1.0"
+  "psycopg[binary]>=3.2",
+  "python-dotenv>=1.0",
+  "python-jose[cryptography]>=3.3.0",
+  "passlib>=1.7.4",
+  "argon2-cffi>=23.1.0",          # para PASSWORD_SCHEME=argon2
+  "python-multipart>=0.0.9",      # si usas OAuth2PasswordRequestForm / formularios
+  "email-validator>=2.1.0.post1",
 ]
 
 [build-system]

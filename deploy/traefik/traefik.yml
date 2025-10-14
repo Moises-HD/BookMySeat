@@ -5,6 +5,7 @@ entryPoints:
 providers:
   docker:
     exposedByDefault: false
+    network: deploy_default
 
 api:
   insecure: true
